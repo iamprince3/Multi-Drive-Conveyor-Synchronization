@@ -1,38 +1,62 @@
+![Multi-Drive Conveyor Synchronization, an industrial automation case study by Prince Kumar](assets/showcase-banner.png)
+
+<p align="center">
+  <a href="assets/conveyor-case-study.mp4"><strong>Watch the 34-second case study</strong></a> ·
+  <a href="docs/Conveyor_Engineering_Report.pdf"><strong>Read the 28-page report</strong></a> ·
+  <a href="docs/GALLERY.md"><strong>Browse genuine screenshots</strong></a>
+</p>
+
+<p align="center">
+  <code>CODESYS V3.5</code> · <code>Ladder Logic</code> · <code>Structured Text</code> · <code>TargetVisu</code>
+</p>
+
 # Multi-Drive Conveyor Synchronization
 
-**PLC + native HMI | Software-only engineering prototype**  
-Developed by **Prince Kumar** · CODESYS V3.5 SP22 Patch 5 · December 2026
+**Start downstream, feed last, and show the operator what stopped the line.** A CODESYS case study by Prince Kumar on coordinating three virtual conveyors, tracking products, and diagnosing a simulated drive jam.
 
-How do you start three conveyors without feeding material into an unready downstream belt, and what should happen when the middle belt jams? This project models both cases in a virtual three-zone line, with simulated drives and products controlled by a CODESYS PLC application.
+[![Annotated video preview: genuine standalone HMI running at the nominal operating point](assets/video-poster.png)](assets/conveyor-case-study.mp4)
 
-[Engineering report](docs/Conveyor_Engineering_Report.pdf) · [Acceptance evidence](docs/VALIDATION.md) · [Screenshot gallery](docs/GALLERY.md)
+## See it work
 
-![Genuine standalone TargetVisu capture at state 40 with four products in process](assets/hmi-running.png)
+![Two genuine TargetVisu snapshots: one product initially, then four products in process](assets/targetvisu-snapshots.gif)
 
-## Architecture
+The loop switches between two real TargetVisu captures. In the later frame, **9 entered = 5 completed + 4 in process**, at **0.60 / 0.75 / 0.90 m/s**. The [annotated MP4](assets/conveyor-case-study.mp4) combines real screenshots with explanatory graphics; it is not continuous PLC footage.
 
-`Native HMI ↔ PLC controller (Ladder Logic + Structured Text) ↔ virtual drives + product tracking`
+## How it works
 
-The controller ran in CODESYS IDE simulation and on a local CODESYS Control Win V3 x64 SoftPLC. The latter runs real PLC software, but the drives, products, and sensors remain simulated. Python was used to discover a local OPC UA endpoint; authenticated live tag reads were not demonstrated.
+![Architecture: operator HMI, PLC control and virtual conveyors](assets/architecture.png)
 
-| Function | Design | Evidence |
+1. **Start downstream first.** The design commands C3 → C2 → C1 and waits for readiness between stages. The reported running screenshot shows the resulting steady state; the complete startup timing remains unverified.
+2. **Synchronize at a fixed ratio.** C1, C2 and C3 use 1.00×, 1.25× and 1.50× of base speed.
+3. **Drain on a normal stop.** The state design inhibits feed and waits for work in process to clear before stopping C1 → C2 → C3. The full drain trace is still an acceptance test.
+4. **Latch a jam and stop movement.** In the C2 simulation capture, the program shows state 90, fault code 2, fault drive 2, all three speeds at zero, and a visible alarm.
+
+[Watch the animated state diagram](assets/sequence-illustration.gif) · [See the genuine C2 fault capture](assets/jam-c2.png)
+
+## Results
+
+| Check | Evidence | Outcome |
 |---|---|---|
-| Start sequencing | Start C3 → C2 → C1, waiting on readiness | Running end state observed; full timing trace not captured |
-| Speed synchronization | At base speed *v*: C1 = *v*, C2 = 1.25*v*, C3 = 1.50*v* | 0.60 / 0.75 / 0.90 m/s observed |
-| Normal stop | Inhibit feed, drain WIP, then stop C1 → C2 → C3 | Design documented; full drain and stop trace pending |
-| Fault containment | Detect a simulated speed mismatch, latch a fault, remove drive commands | C2 jam capture: state 90, code 2, drive 2, all speeds 0.00 m/s, active alarm |
-| Product accounting | Entered = completed + WIP | Standalone snapshot: 9 = 5 + 4; FIFO order not established |
-| Supervisory link | Discover local OPC UA endpoint | Discovery observed; no authenticated SCADA dashboard, historian, or secure live tag-read evidence |
+| Nominal speed | CODESYS variable monitor and HMI | 0.60 / 0.75 / 0.90 m/s at 0.60 m/s base |
+| Simulated C2 jam | Native fault screen and alarm | State 90, code 2, drive 2, all speeds 0.00 m/s |
+| Product accounting | Before/after HMI captures | 1 = 0 + 1 and 9 = 5 + 4; FIFO order not established |
+| Local controller | Runtime status and TargetVisu | Running and fault states captured on Windows SoftPLC |
+| External communications | Recorded Python discovery | Endpoint discovered; authenticated live tag reads not demonstrated |
 
-## Animated evidence
+## Development record
 
-![Two genuine TargetVisu screenshots, early and later, shown as a loop](assets/targetvisu-snapshots.gif)
+The sequence in the [28-page engineering report](docs/Conveyor_Engineering_Report.pdf) follows the work from requirements and template reuse through drive logic, product flow, HMI, alarms, traces and local runtime testing. Each section explains the design decision and separates the planned behavior from the recorded outcome.
 
-The GIF alternates two actual captures; it is **not a continuous screen recording**. The [animated sequence diagram](assets/sequence-illustration.gif) explains the design and is not timing evidence.
+| Where to look | What's there |
+|---|---|
+| [Engineering report](docs/Conveyor_Engineering_Report.pdf) | Full design-to-validation narrative and linked contents |
+| [Screenshot gallery](docs/GALLERY.md) | Eleven genuine captures with figure-specific captions |
+| [Validation record](docs/VALIDATION.md) | Observed outcomes, calculated targets and remaining checks |
+| [Media notes](docs/MEDIA.md) | Shot list, provenance and distinction between recordings and diagrams |
 
-## Scope and limitations
+## Scope
 
-- Demo runtime and software plant only. No physical PLC, motors, VFDs, wiring, or industrial commissioning.
-- Simulated E-stop and jam controls are not safety functions. No safety certification is claimed.
-- Known HMI issues: overlapping buttons, duplicate/zero product labels, and missing lamps in standalone mode.
-- No original CODESYS files, source exports, device configuration, private chat, or credentials are included. This public repository is a documentation and evidence showcase, not a runnable project distribution.
+The controller runs on a local software runtime with simulated material, drives and sensors. No physical commissioning or safety validation is claimed. The showcase does not distribute the native CODESYS project, original source, device credentials, or private development materials. Operator-button overlap, missing standalone status lamps, and duplicate or zero product labels are recorded limitations, not retouched away.
+
+Presentation reference: [Freefall](https://github.com/walidboulanouar/freefall). All conveyor evidence, copy and diagrams belong to this project; no Freefall assets are included.
+\n
