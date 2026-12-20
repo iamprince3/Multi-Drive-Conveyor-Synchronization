@@ -16,6 +16,10 @@
 
 [![Annotated video preview: genuine standalone HMI running at the nominal operating point](assets/video-poster.png)](assets/conveyor-case-study.mp4)
 
+[Native CODESYS project](CODESYS_Project/Multi_Drive_Conveyor_Synchronization.project) · [Original report](Documentation/Multi_Drive_Conveyor_Synchronization_Technical_Report.pdf) · [Acceptance results](Testing/Acceptance_Test_Results.md)
+
+[Browse original Structured Text exports](Source_Code/Structured_Text) · [Source and restore manifest](Documentation/Source_Manifest.md)
+
 ## See it work
 
 ![Two genuine TargetVisu snapshots: one product initially, then four products in process](assets/targetvisu-snapshots.gif)
@@ -54,9 +58,33 @@ The sequence in the [28-page engineering report](docs/Conveyor_Engineering_Repor
 | [Validation record](docs/VALIDATION.md) | Observed outcomes, calculated targets and remaining checks |
 | [Media notes](docs/MEDIA.md) | Shot list, provenance and distinction between recordings and diagrams |
 
+## Open the original CODESYS project
+
+[Download the native project](CODESYS_Project/Multi_Drive_Conveyor_Synchronization.project) · [Original technical report (13 pages)](Documentation/Multi_Drive_Conveyor_Synchronization_Technical_Report.pdf)
+
+1. Install CODESYS V3.5 SP22 Patch 5 and any device/visualization packages requested by the IDE.
+2. Open the native project and build it. Use **Simulation** for an isolated test, or a deliberately configured local Windows SoftPLC for the standalone visualization. Do not download to a physical controller.
+3. Open the native HMI. Start from idle, check drive readiness and speed ratios, then compare a simulated C2 jam with the acceptance record. A simulated E-stop or jam is not a safety function.
+
+| Native object | Purpose |
+| --- | --- |
+| PLC_PRG, PRG_Permissive | Scan sequence and Ladder permissives |
+| FB_StartStop, FB_FaultLatch | Common command and fault handling |
+| GVL_Line, GVL_Conveyor | Operator commands, status, references and drive diagnostics |
+| FB_VirtualDrive, FB_ProductFlow | Virtual drive response and simulated material accounting |
+| VISU_Main, ALM_System | Operator HMI and native fault alarm |
+| TRACE_System, TRACE_ConveyorSpeed | Designed diagnostic state/speed monitoring |
+
+For base speed **v**, the references are **v / 1.25v / 1.50v** for C1/C2/C3 respectively. At **v = 0.60 m/s**, the three recorded speeds were 0.60, 0.75 and 0.90 m/s. Snapshot material balance is **entered = completed + WIP**; it does not prove FIFO order. The mismatch watchdog was designed at >0.15 m/s for nominally 2 s; its timing was not independently measured.
+
+This pattern is useful for training and testing conveyor start order, downstream readiness, controlled drain and jam diagnosis. Next acceptance steps: timed start/stop traces, nonzero-WIP drain, verified FIFO, and a separately authenticated read-only OPC UA session. Endpoint discovery does not establish live external SCADA integration or continuous historical logging.
+
+**Author:** Prince Kumar · B.Tech Electrical Engineering · Sandip University, Nashik, Maharashtra, India · Academic year 2026–2027.
+
+
+
 ## Scope
 
-The controller runs on a local software runtime with simulated material, drives and sensors. No physical commissioning or safety validation is claimed. The showcase does not distribute the native CODESYS project, original source, device credentials, or private development materials. Operator-button overlap, missing standalone status lamps, and duplicate or zero product labels are recorded limitations, not retouched away.
+The controller runs on a local software runtime with simulated material, drives and sensors. No physical commissioning or safety validation is claimed. The original native project and reviewed textual exports are included. Device credentials, generated runtime data and private development materials are not distributed. Operator-button overlap, missing standalone status lamps, and duplicate or zero product labels are recorded limitations, not retouched away.
 
 Presentation reference: [Freefall](https://github.com/walidboulanouar/freefall). All conveyor evidence, copy and diagrams belong to this project; no Freefall assets are included.
-\n
