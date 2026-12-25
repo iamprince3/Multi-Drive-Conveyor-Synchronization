@@ -88,3 +88,11 @@ This pattern is useful for training and testing conveyor start order, downstream
 The controller runs on a local software runtime with simulated material, drives and sensors. No physical commissioning or safety validation is claimed. The original native project and reviewed textual exports are included. Device credentials, generated runtime data and private development materials are not distributed. Operator-button overlap, missing standalone status lamps, and duplicate or zero product labels are recorded limitations, not retouched away.
 
 Presentation reference: [Freefall](https://github.com/walidboulanouar/freefall). All conveyor evidence, copy and diagrams belong to this project; no Freefall assets are included.
+
+## Restore integrity and licensing
+
+- [Verified native restore instructions](Documentation/Restore_Verification.md)
+- [SHA-256 file manifest](SHA256SUMS.txt)
+- [MIT license](LICENSE) for original application software, subject to the [licensing scope](LICENSE-SCOPE.md).
+
+The native project and evidence are preserved, not replaced by a reconstructed demo. Review the restore-verification notes for checks performed and remaining limits. The project is a virtual CODESYS simulation, not a commissioned or safety-certified industrial control system.

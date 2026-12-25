@@ -2,7 +2,7 @@
 
 - Original project: byte-identical to the saved Windows project.
 - Technical report: byte-identical to the supplied ChatGPT Library PDF.
-- [Native object tree](Native_Object_Tree.md): read by opening an isolated copy in CODESYS.
+- [Native object documentation](Native_Object_Tree.md): the earlier empty tree attachment has been replaced by an evidence-backed inventory; no new complete IDE traversal is claimed.
 - Structured Text declarations and implementations were exported from the native objects. Files are split as the IDE presents declaration and implementation, and are not a standalone build.
 - [PLCopen Ladder XML](../Source_Code/Ladder_Logic/PRG_Permissive.xml) is an original graphical export; the native project remains authoritative.
 - No standalone SCADA communication files were found. The native object tree confirms the OPC UA server and symbol set; endpoint discovery only was verified.
