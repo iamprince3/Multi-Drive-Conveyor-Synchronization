@@ -111,3 +111,12 @@ The revised documentation uses recorded repository evidence, distinguishes histo
 - [Professional portfolio SHA-256 checksums](Documentation/Professional_Portfolio/SHA256SUMS.txt).
 
 The files reproduce recorded project evidence; conceptual figures and unverified cases remain explicitly distinguished. Original project source, historical technical reports and SOP remain unchanged.
+
+
+## Reproduction reference index
+
+CODESYS restore with isolated simulator; startup/drain/restart acceptance gaps as documented.
+
+- Tracked visual or source artifact: [assets/hmi-early.png](https://github.com/iamprince3/Multi-Drive-Conveyor-Synchronization/blob/cfac809274c5352f0bce316f1a5ac919bab4fe30/assets/hmi-early.png)
+- Tracked visual or source artifact: [assets/hmi-running.png](https://github.com/iamprince3/Multi-Drive-Conveyor-Synchronization/blob/cfac809274c5352f0bce316f1a5ac919bab4fe30/assets/hmi-running.png)
+- Tracked visual or source artifact: [assets/simulation-hmi.png](https://github.com/iamprince3/Multi-Drive-Conveyor-Synchronization/blob/cfac809274c5352f0bce316f1a5ac919bab4fe30/assets/simulation-hmi.png)
